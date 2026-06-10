@@ -1,0 +1,29 @@
+<section class="page-container">
+  @if (loading) {
+    <div class="centered">
+      <mat-spinner diameter="32"></mat-spinner>
+    </div>
+  }
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (article) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ article.title }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ article.language }}
+          @if (article.publishedAt) {
+            - {{ article.publishedAt | date: 'medium' }}
+          }
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="summary">{{ article.summary }}</p>
+        <div class="article-html" [innerHTML]="article.bodyHtml"></div>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

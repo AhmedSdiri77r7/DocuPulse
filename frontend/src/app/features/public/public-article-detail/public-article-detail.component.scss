@@ -1,0 +1,25 @@
+.page-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.centered {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.summary {
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.article-html {
+  border-top: 1px solid #ddd;
+  padding-top: 1rem;
+}
+
+.error {
+  color: #b00020;
+}

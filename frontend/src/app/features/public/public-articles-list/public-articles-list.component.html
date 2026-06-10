@@ -1,0 +1,32 @@
+<section class="page-container">
+  <h2>Public Articles - {{ languageGroup === 'fr' ? 'FR' : 'Other' }}</h2>
+
+  @if (loading) {
+    <div class="centered">
+      <mat-spinner diameter="32"></mat-spinner>
+    </div>
+  }
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <div class="articles-grid">
+    @for (article of articles; track article.slug) {
+      <mat-card class="article-card" [routerLink]="['/public/articles', article.slug]">
+        <mat-card-header>
+          <mat-card-title>{{ article.title }}</mat-card-title>
+          <mat-card-subtitle>
+            {{ article.language }}
+            @if (article.publishedAt) {
+              - {{ article.publishedAt | date: 'mediumDate' }}
+            }
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ article.summary }}</p>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</section>

@@ -1,0 +1,12 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <span class="brand">PaperFlow Demo</span>
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/admin/upload" routerLinkActive="active-link">Admin Upload</a>
+  <a mat-button routerLink="/public/articles/fr" routerLinkActive="active-link">Public FR</a>
+  <a mat-button routerLink="/public/articles/other" routerLinkActive="active-link">Public Other</a>
+</mat-toolbar>
+
+<main class="app-content">
+  <router-outlet></router-outlet>
+</main>

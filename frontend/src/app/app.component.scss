@@ -1,0 +1,21 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.active-link {
+  text-decoration: underline;
+}
+
+.app-content {
+  padding: 1rem 0;
+}

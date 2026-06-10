@@ -1,0 +1,29 @@
+<section class="page-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Admin - Upload PDF</mat-card-title>
+      <mat-card-subtitle>Send a PDF to create an intake record.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="upload-row">
+        <input type="file" accept="application/pdf" (change)="onFileSelected($event)" />
+        <span class="file-name">{{ selectedFile?.name || 'No file selected' }}</span>
+      </div>
+
+      @if (loading) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+
+      @if (error) {
+        <p class="error">{{ error }}</p>
+      }
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" [disabled]="loading" (click)="upload()">
+        Upload
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</section>
